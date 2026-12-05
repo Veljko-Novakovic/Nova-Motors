@@ -171,10 +171,15 @@
             <label>BOJA POZADINE
               <input name="color" type="color" value="#56544e">
             </label>
-            <label class="admin-form-wide">FOTOGRAFIJE (JPG, PNG ILI WEBP)
-              <input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-              <span class="admin-hint">Možete izabrati do 8 fotografija. Sistem će ih automatski smanjiti za sajt.</span>
-            </label>
+            <div class="admin-form-wide admin-images-field">
+              <label for="listing-images">DODAJ FOTOGRAFIJE</label>
+              <input id="listing-images" class="admin-image-input" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+              <div class="admin-image-picker-row">
+                <button class="admin-image-picker" id="admin-image-picker" type="button">Izaberi fotografije</button>
+                <span class="admin-hint" id="admin-image-summary" aria-live="polite">Nijedna fotografija nije izabrana. Možete dodati do 8 JPG, PNG ili WebP slika.</span>
+              </div>
+              <div class="admin-image-previews" id="admin-image-previews"></div>
+            </div>
             <label class="admin-form-wide">OPIS (svaki detalj u novom redu)
               <textarea name="description" rows="5" maxlength="3000" placeholder="Prvi detalj&#10;Drugi detalj"></textarea>
             </label>

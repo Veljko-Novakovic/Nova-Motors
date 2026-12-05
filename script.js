@@ -422,6 +422,41 @@ if (adminDialog && adminOpenButton) {
     return dataUrl.slice(dataUrl.indexOf(",") + 1);
   }
 
+  const imageInput = document.querySelector("#listing-images");
+  const imagePicker = document.querySelector("#admin-image-picker");
+  const imageSummary = document.querySelector("#admin-image-summary");
+  const imagePreviews = document.querySelector("#admin-image-previews");
+  let previewUrls = [];
+
+  function renderImageSelection() {
+    previewUrls.forEach((url) => URL.revokeObjectURL(url));
+    previewUrls = [];
+    imagePreviews.replaceChildren();
+
+    const files = Array.from(imageInput.files || []);
+    imageSummary.textContent = files.length
+      ? `${files.length} fotografija izabrano. Možete dodati do 8.`
+      : "Nijedna fotografija nije izabrana. Možete dodati do 8 JPG, PNG ili WebP slika.";
+    imageSummary.classList.toggle("admin-image-summary-error", files.length > 8);
+
+    files.slice(0, 8).forEach((file) => {
+      const url = URL.createObjectURL(file);
+      previewUrls.push(url);
+      const preview = document.createElement("div");
+      preview.className = "admin-image-preview";
+      const image = document.createElement("img");
+      image.src = url;
+      image.alt = "";
+      const name = document.createElement("span");
+      name.textContent = file.name;
+      preview.append(image, name);
+      imagePreviews.append(preview);
+    });
+  }
+
+  imagePicker.addEventListener("click", () => imageInput.click());
+  imageInput.addEventListener("change", renderImageSelection);
+
   document.querySelector("#listing-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -458,6 +493,7 @@ if (adminDialog && adminOpenButton) {
       refreshInventory();
       renderListing();
       form.reset();
+      renderImageSelection();
       setAdminStatus("Oglas je uspješno sačuvan i prikazan na sajtu.", true);
     } catch (error) {
       setAdminStatus(error.message, false);
