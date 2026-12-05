@@ -1,6 +1,7 @@
 import { list, put } from "@vercel/blob";
 import { randomUUID } from "node:crypto";
 import { requireAdmin, requireSameOrigin, sendJson } from "../lib/admin-auth.js";
+import { getBlobToken } from "../lib/blob-storage.js";
 
 const DATA_PATH = "nova-motors/cars.json";
 const IMAGE_HOST_SUFFIX = ".public.blob.vercel-storage.com";
@@ -8,7 +9,8 @@ const IMAGE_HOST_SUFFIX = ".public.blob.vercel-storage.com";
 class ListingValidationError extends Error {}
 
 async function readListings() {
-  const { blobs } = await list({ prefix: DATA_PATH, limit: 1 });
+  const token = getBlobToken();
+  const { blobs } = await list({ prefix: DATA_PATH, limit: 1, token });
   if (blobs.length === 0) return [];
 
   const response = await fetch(blobs[0].url, { cache: "no-store" });
@@ -112,7 +114,8 @@ export default async function handler(request, response) {
       access: "public",
       allowOverwrite: true,
       contentType: "application/json",
-      cacheControlMaxAge: 60
+      cacheControlMaxAge: 60,
+      token: getBlobToken()
     });
     sendJson(response, 201, { car: listing });
   } catch (error) {

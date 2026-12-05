@@ -1,6 +1,7 @@
 import { put } from "@vercel/blob";
 import { randomUUID } from "node:crypto";
 import { requireAdmin, requireSameOrigin, sendJson } from "../lib/admin-auth.js";
+import { getBlobToken } from "../lib/blob-storage.js";
 
 export const config = {
   api: {
@@ -46,7 +47,8 @@ export default async function handler(request, response) {
     const blob = await put(`nova-motors/images/${randomUUID()}.${extension}`, bytes, {
       access: "public",
       addRandomSuffix: true,
-      contentType
+      contentType,
+      token: getBlobToken()
     });
     sendJson(response, 201, { url: blob.url });
   } catch (error) {
