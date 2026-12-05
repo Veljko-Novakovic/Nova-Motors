@@ -58,6 +58,8 @@ let cars = [
   }
 ];
 
+const MAX_LISTING_IMAGES = 14;
+
 const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
   "&": "&amp;",
   "<": "&lt;",
@@ -435,11 +437,11 @@ if (adminDialog && adminOpenButton) {
 
     const files = Array.from(imageInput.files || []);
     imageSummary.textContent = files.length
-      ? `${files.length} fotografija izabrano. Možete dodati do 8.`
-      : "Nijedna fotografija nije izabrana. Možete dodati do 8 JPG, PNG ili WebP slika.";
-    imageSummary.classList.toggle("admin-image-summary-error", files.length > 8);
+      ? `${files.length} fotografija izabrano. Možete dodati do ${MAX_LISTING_IMAGES}.`
+      : `Nijedna fotografija nije izabrana. Možete dodati do ${MAX_LISTING_IMAGES} JPG, PNG ili WebP slika.`;
+    imageSummary.classList.toggle("admin-image-summary-error", files.length > MAX_LISTING_IMAGES);
 
-    files.slice(0, 8).forEach((file) => {
+    files.slice(0, MAX_LISTING_IMAGES).forEach((file) => {
       const url = URL.createObjectURL(file);
       previewUrls.push(url);
       const preview = document.createElement("div");
@@ -464,8 +466,8 @@ if (adminDialog && adminOpenButton) {
     const formData = new FormData(form);
     const values = Object.fromEntries(formData.entries());
     const files = Array.from(form.querySelector('[name="images"]').files || []);
-    if (files.length > 8) {
-      setAdminStatus("Možete dodati najviše 8 fotografija.", false);
+    if (files.length > MAX_LISTING_IMAGES) {
+      setAdminStatus(`Možete dodati najviše ${MAX_LISTING_IMAGES} fotografija.`, false);
       return;
     }
 

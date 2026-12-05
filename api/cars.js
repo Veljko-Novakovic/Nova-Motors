@@ -5,6 +5,7 @@ import { getBlobToken } from "../lib/blob-storage.js";
 
 const DATA_PATH = "nova-motors/cars.json";
 const IMAGE_HOST_SUFFIX = ".public.blob.vercel-storage.com";
+const MAX_LISTING_IMAGES = 14;
 
 class ListingValidationError extends Error {}
 
@@ -45,7 +46,9 @@ function validateListing(body) {
   }
 
   const images = Array.isArray(body.images) ? body.images : [];
-  if (images.length > 8) throw new ListingValidationError("Možete dodati najviše 8 fotografija.");
+  if (images.length > MAX_LISTING_IMAGES) {
+    throw new ListingValidationError(`Možete dodati najviše ${MAX_LISTING_IMAGES} fotografija.`);
+  }
   for (const image of images) {
     let url;
     try {
