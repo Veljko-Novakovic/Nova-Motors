@@ -1,39 +1,5 @@
 let cars = [
   {
-    id: "golf-5-gti",
-    make: "Volkswagen",
-    model: "Golf 5 GTI",
-    trim: "GTI",
-    year: 2005,
-    price: 10350,
-    mileage: 178000,
-    fuel: "Benzin",
-    engine: "2,0-litarski benzinski redni četvorocilindarski motor",
-    power: "330 KS",
-    body: "Hečbek",
-    tag: "GTI",
-    color: "#8b302e",
-    images: [
-      "assets/golf-5-gti/IMG-5a2aec55595eb8626be42c5cde529043-V.jpg",
-      "assets/golf-5-gti/IMG-6289564a2c98536eb9ea578d1b559d3f-V.jpg",
-      "assets/golf-5-gti/IMG-6ee16128473a11f47738e6b75a396f9f-V.jpg",
-      "assets/golf-5-gti/IMG-8d5f6d8aad1acf980e6302db7e0161dc-V.jpg",
-      "assets/golf-5-gti/IMG-6bd0ae1a9542ac5d46d3386cc8ab290d-V.jpg",
-      "assets/golf-5-gti/IMG-e7d158c77696d4ebc83df10e66d6af5c-V.jpg",
-      "assets/golf-5-gti/20250207_114144.jpg",
-      "assets/golf-5-gti/20250207_114225.jpg",
-      "assets/golf-5-gti/20250207_114108.jpg",
-      "assets/golf-5-gti/IMG-c408bb6a21c74b4907fadccb743b2079-V.jpg",
-      "assets/golf-5-gti/IMG-bdbaf8e73302cdea7318ad7239b7a5c7-V.jpg",
-      "assets/golf-5-gti/IMG-6d55b197adf43a035419384ef60c2e0b-V.jpg",
-      "assets/golf-5-gti/IMG-85e99eda21476c9113b3f8c648cf3371-V.jpg",
-      "assets/golf-5-gti/IMG-b674b14a02277efc8686047a769161b4-V.jpg",
-      "assets/golf-5-gti/IMG-b960e4b052db16995ae437f0051ec0f6-V.jpg",
-      "assets/golf-5-gti/IMG-df854823e24047aca25a08d5c8103fff-V.jpg"
-    ],
-    description: "Automobil je u odličnom stanju, sa čistom dokumentacijom, kočnicama sa Audi TT-RS modela, RS5 felnama, kompletnim Gorilla Performance sistemom, kompletnim Bull-X izduvnim sistemom i još nekim prepravkama."
-  },
-  {
     id: "audi-a8-l",
     make: "Audi",
     model: "A8 L",
@@ -130,7 +96,7 @@ function carIllustration(car) {
 function loadSavedCars() {
   try {
     const stored = JSON.parse(localStorage.getItem("velvet-motors-saved") || "[]");
-    return new Set(Array.isArray(stored) ? stored.filter((id) => typeof id === "string") : []);
+    return new Set(Array.isArray(stored) ? stored.filter((id) => typeof id === "string" && id !== "golf-5-gti") : []);
   } catch (error) {
     console.warn("Sačuvani automobili nijesu učitani iz pregledača.", error);
     return new Set();
