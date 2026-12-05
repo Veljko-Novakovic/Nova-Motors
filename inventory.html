@@ -86,10 +86,109 @@
       </div>
       <p class="demo-note">Podaci za automobile dostavljeni su od vlasnika.</p>
     </main>
+    <dialog class="admin-dialog" id="admin-dialog" aria-labelledby="admin-title">
+      <div class="admin-dialog-header">
+        <div>
+          <p class="eyebrow eyebrow-dark"><span></span> Nova Motors</p>
+          <h2 id="admin-title">Dodaj oglas</h2>
+        </div>
+        <button class="dialog-close" id="admin-close" type="button" aria-label="Zatvori">×</button>
+      </div>
+      <section id="admin-login-panel">
+        <p class="admin-intro">Prijavite se administratorskim nalogom da biste dodali oglas.</p>
+        <form class="admin-form" id="admin-login-form">
+          <label>E-POŠTA ZA ADMIN PRIJAVU
+            <input id="admin-email" name="email" type="email" autocomplete="username" required>
+          </label>
+          <label>ADMIN LOZINKA
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <p class="admin-status" id="admin-login-status" role="status" aria-live="polite"></p>
+          <button class="button button-dark" type="submit">Prijavi se <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+      <section id="admin-panel" hidden>
+        <div class="admin-session">
+          <p>Prijavljeni ste kao administrator.</p>
+          <button class="text-button" id="admin-logout" type="button">Odjavi se</button>
+        </div>
+        <form class="admin-form" id="listing-form">
+          <div class="admin-form-grid">
+            <label>MARKA *
+              <input name="make" maxlength="60" required>
+            </label>
+            <label>MODEL *
+              <input name="model" maxlength="80" required>
+            </label>
+            <label>GODIŠTE
+              <input name="year" type="number" min="1886" inputmode="numeric">
+            </label>
+            <label>CIJENA (€)
+              <input name="price" type="number" min="0" step="1" inputmode="numeric">
+            </label>
+            <label>KILOMETRAŽA
+              <input name="mileage" type="number" min="0" step="1" inputmode="numeric">
+            </label>
+            <label>KAROSERIJA
+              <select name="body">
+                <option value="Limuzina">Limuzina</option>
+                <option value="Hečbek">Hečbek</option>
+                <option value="Kupe">Kupe</option>
+                <option value="Kabriolet">Kabriolet</option>
+                <option value="SUV">SUV</option>
+                <option value="Karavan">Karavan</option>
+                <option value="Ostalo">Ostalo</option>
+              </select>
+            </label>
+            <label>GORIVO
+              <select name="fuel">
+                <option value="">Nije navedeno</option>
+                <option value="Benzin">Benzin</option>
+                <option value="Dizel">Dizel</option>
+                <option value="Hibrid">Hibrid</option>
+                <option value="Plug-in hibrid">Plug-in hibrid</option>
+                <option value="Električni">Električni</option>
+              </select>
+            </label>
+            <label>MOTOR
+              <input name="engine" maxlength="60" placeholder="npr. 3.0 V6">
+            </label>
+            <label>SNAGA
+              <input name="power" maxlength="40" placeholder="npr. 245 KS">
+            </label>
+            <label>MJENJAČ
+              <input name="gearbox" maxlength="40" placeholder="npr. Automatik">
+            </label>
+            <label>POGON
+              <input name="drive" maxlength="40" placeholder="npr. 4x4">
+            </label>
+            <label>PAKET OPREME
+              <input name="package" maxlength="80">
+            </label>
+            <label>OZNAKA NA FOTOGRAFIJI
+              <input name="tag" maxlength="40" placeholder="npr. AMG">
+            </label>
+            <label>BOJA POZADINE
+              <input name="color" type="color" value="#56544e">
+            </label>
+            <label class="admin-form-wide">FOTOGRAFIJE (JPG, PNG ILI WEBP)
+              <input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+              <span class="admin-hint">Možete izabrati do 8 fotografija. Sistem će ih automatski smanjiti za sajt.</span>
+            </label>
+            <label class="admin-form-wide">OPIS (svaki detalj u novom redu)
+              <textarea name="description" rows="5" maxlength="3000" placeholder="Prvi detalj&#10;Drugi detalj"></textarea>
+            </label>
+          </div>
+          <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+          <button class="button button-dark" id="listing-submit" type="submit">Sačuvaj oglas <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+    </dialog>
     <footer class="site-footer">
       <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">N</span><span>NOVA <span class="brand-light">MOTORS</span></span></a>
       <a class="footer-contact-link" href="contact.html">Kontaktiraj Nova Motors <span aria-hidden="true">↗</span></a>
       <span class="copyright">© <span data-year></span> Nova Motors</span>
+      <button class="admin-open-footer" id="admin-open" type="button" aria-label="Otvorite administratorski panel" title="Administracija">Admin</button>
     </footer>
   </body>
 </html>

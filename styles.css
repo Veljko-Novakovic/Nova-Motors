@@ -141,10 +141,34 @@ h1 em, h2 em { color: var(--gold-light); font-weight: 500; }
 .footer-brand .brand-mark { width: 27px; height: 27px; font-size: 16px; }
 .site-footer > p { margin: 0; font: italic 13px var(--serif); color: #c7c4bb; }
 .copyright { color: #77766f; font-size: 8px; }
+.admin-open-footer { min-height: 0; padding: 4px 2px; border: 0; background: transparent; color: #8a897f; font-size: 8px; letter-spacing: .06em; cursor: pointer; transition: color .2s ease; }
+.admin-open-footer:hover { color: #d3c09d; }
 
 .car-dialog { width: min(760px, calc(100% - 32px)); max-height: min(90vh, 760px); padding: 0; border: 0; background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,.35); }
 .car-dialog::backdrop { background: rgba(12,12,10,.72); backdrop-filter: blur(3px); }
 .dialog-close { position: absolute; z-index: 2; top: 13px; right: 13px; width: 35px; height: 35px; border: 0; border-radius: 50%; background: rgba(17,17,15,.82); color: #fff; font-size: 23px; cursor: pointer; }
+.admin-dialog { width: min(720px, calc(100% - 32px)); max-height: min(90vh, 820px); margin: auto; padding: 27px 30px 30px; position: fixed; inset: 0; overflow-y: auto; border: 1px solid var(--line); background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+.admin-dialog::backdrop { background: rgba(12,12,10,.78); backdrop-filter: blur(3px); }
+.admin-dialog-header { margin-bottom: 20px; }
+.admin-dialog-header .eyebrow { margin-bottom: 8px; }
+.admin-dialog-header h2 { margin: 0; font: 500 31px/1.2 var(--serif); }
+.admin-dialog .dialog-close { background: #1b1b18; }
+.admin-intro, .admin-session p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.admin-form { display: grid; gap: 17px; }
+.admin-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.admin-form label { min-width: 0; display: flex; flex-direction: column; gap: 7px; color: #77736a; font-size: 8px; font-weight: 600; letter-spacing: .1em; }
+.admin-form input, .admin-form select, .admin-form textarea { width: 100%; min-height: 40px; padding: 9px 10px; border: 1px solid #dedbd3; border-radius: 0; background: #fff; color: #292823; font-size: 12px; letter-spacing: 0; }
+.admin-form input[type="color"] { padding: 4px; }
+.admin-form input[type="file"] { padding: 8px; }
+.admin-form textarea { min-height: 105px; resize: vertical; line-height: 1.6; }
+.admin-form-wide { grid-column: 1 / -1; }
+.admin-hint { color: #858178; font-size: 10px; font-weight: 400; letter-spacing: 0; line-height: 1.5; }
+.admin-status { min-height: 16px; margin: 0; color: #a13c2a; font-size: 11px; line-height: 1.5; }
+.admin-status.is-success { color: #426d46; }
+.admin-session { margin-bottom: 19px; padding-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+.admin-session p { margin: 0; }
+.admin-form .button { justify-self: start; cursor: pointer; }
+.admin-form .button:disabled { opacity: .6; cursor: wait; }
 .dialog-visual { height: 275px; position: relative; overflow: hidden; background: linear-gradient(135deg,#292a25,#555247); }
 .dialog-visual img { width: 100%; height: 100%; object-fit: cover; }
 .dialog-visual .car-art { padding: 26px 54px 7px; }
@@ -223,6 +247,8 @@ h1 em, h2 em { color: var(--gold-light); font-weight: 500; }
   .dialog-visual { height: 205px; }
   .dialog-content { padding: 23px 21px; }
   .dialog-content h2 { font-size: 29px; }
+  .admin-dialog { padding: 23px 18px; }
+  .admin-form-grid { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
@@ -310,6 +336,8 @@ body.inventory-body { --inventory-black: #10100e; --inventory-surface: #191815; 
 .inventory-body .inventory-toolbar > p { color: #c6c1b6; }
 .inventory-body .inventory-toolbar strong { color: var(--inventory-gold); }
 .inventory-body .sort-control select { color: #f1eee6; }
+.inventory-body .admin-open-footer { color: #8a897f; }
+.inventory-body .admin-open-footer:hover { color: var(--inventory-gold); }
 .inventory-body .car-card { border-color: var(--inventory-line); background: var(--inventory-surface); }
 .inventory-body .car-card:hover { box-shadow: 0 14px 32px rgba(0,0,0,.35); }
 .inventory-body .car-tag { background: rgba(17,17,15,.9); color: #f0d496; }
@@ -326,7 +354,7 @@ body.inventory-body { --inventory-black: #10100e; --inventory-surface: #191815; 
 .inventory-body .empty-mark { color: var(--inventory-gold); }
 .inventory-body .empty-state p { color: #b7b2a7; }
 .inventory-body .demo-note { color: #a7a194; }
-.inventory-body + .site-footer { border-top: 1px solid #342c1f; }
+.inventory-body ~ .site-footer { border-top: 1px solid #342c1f; }
 
 @media (max-width: 620px) {
   .home-hero { height: calc(100vh - 66px); min-height: 500px; }

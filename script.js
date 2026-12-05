@@ -1,4 +1,4 @@
-const cars = [
+let cars = [
   {
     id: "golf-5-gti",
     make: "Volkswagen",
@@ -92,6 +92,17 @@ const cars = [
   }
 ];
 
+const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  "\"": "&quot;",
+  "'": "&#39;"
+})[character]);
+
+const safeColor = (value) => /^#[\da-f]{6}$/i.test(value || "") ? value : "#56544e";
+let refreshInventory = () => {};
+
 function formatPrice(price) {
   return new Intl.NumberFormat("sr-Latn-ME", {
     style: "currency",
@@ -105,7 +116,7 @@ function formatMileage(mileage) {
 }
 
 function carIllustration(car) {
-  return `<svg class="car-art" viewBox="0 0 440 210" role="img" aria-label="Ilustracija automobila ${car.make} ${car.model}">
+  return `<svg class="car-art" viewBox="0 0 440 210" role="img" aria-label="Ilustracija automobila ${escapeHTML(car.make)} ${escapeHTML(car.model)}">
     <path class="car-body" d="M61 139c7-4 18-8 31-10l43-8 42-38c12-11 25-16 42-16h63c17 0 29 6 42 17l30 29 27 7c14 3 22 12 22 25v15H57v-11c0-5 1-8 4-10Z"/>
     <path class="car-window" d="m188 84-37 34 68-1V75h-2c-11 0-20 3-29 9Zm43-9v42l81-1-26-27c-8-9-16-14-29-14h-26Z"/>
     <path class="car-highlight" d="m80 139 60-10m181-2 42 3"/>
@@ -119,7 +130,7 @@ function carIllustration(car) {
 function loadSavedCars() {
   try {
     const stored = JSON.parse(localStorage.getItem("velvet-motors-saved") || "[]");
-    return new Set(Array.isArray(stored) ? stored.filter((id) => cars.some((car) => car.id === id)) : []);
+    return new Set(Array.isArray(stored) ? stored.filter((id) => typeof id === "string") : []);
   } catch (error) {
     console.warn("Sačuvani automobili nijesu učitani iz pregledača.", error);
     return new Set();
@@ -170,7 +181,7 @@ function renderInventory() {
 
   function renderCar(car) {
     const image = car.images[0]
-      ? `<img src="${car.images[0]}" alt="${car.make} ${car.model}">`
+      ? `<img src="${escapeHTML(car.images[0])}" alt="${escapeHTML(car.make)} ${escapeHTML(car.model)}">`
       : carIllustration(car);
     const photoCount = car.images.length > 1 ? `<span class="photo-count">${car.images.length} fotografija</span>` : "";
     const specifications = [
@@ -179,16 +190,16 @@ function renderInventory() {
       car.power
     ].filter(Boolean);
     return `<article class="car-card">
-      <a class="car-visual" href="car.html?id=${encodeURIComponent(car.id)}" style="--card-background:linear-gradient(135deg,${car.color},#252620);--car-color:${car.color}" aria-label="Pogledaj detalje: ${car.make} ${car.model}">
-        ${image}<span class="car-tag">${car.tag}</span>${photoCount}
+      <a class="car-visual" href="car.html?id=${encodeURIComponent(car.id)}" style="--card-background:linear-gradient(135deg,${safeColor(car.color)},#252620);--car-color:${safeColor(car.color)}" aria-label="Pogledaj detalje: ${escapeHTML(car.make)} ${escapeHTML(car.model)}">
+        ${image}<span class="car-tag">${escapeHTML(car.tag)}</span>${photoCount}
       </a>
-      <button class="favorite-button${savedCars.has(car.id) ? " is-saved" : ""}" type="button" data-favorite="${car.id}" aria-label="${savedCars.has(car.id) ? "Ukloni" : "Sačuvaj"} ${car.make} ${car.model}" aria-pressed="${savedCars.has(car.id)}">
+      <button class="favorite-button${savedCars.has(car.id) ? " is-saved" : ""}" type="button" data-favorite="${escapeHTML(car.id)}" aria-label="${savedCars.has(car.id) ? "Ukloni" : "Sačuvaj"} ${escapeHTML(car.make)} ${escapeHTML(car.model)}" aria-pressed="${savedCars.has(car.id)}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
       </button>
       <div class="car-info">
-        <div class="car-meta"><span>${car.year ?? "Godište nije navedeno"} · ${car.body}</span><span>${car.trim || car.tag}</span></div>
-        <h2><a href="car.html?id=${encodeURIComponent(car.id)}">${car.make} ${car.model}</a></h2>
-        <div class="car-specs">${specifications.length ? specifications.map((specification) => `<span>${specification}</span>`).join("") : "<span>Specifikacije u pripremi</span>"}</div>
+        <div class="car-meta"><span>${escapeHTML(car.year ?? "Godište nije navedeno")} · ${escapeHTML(car.body)}</span><span>${escapeHTML(car.trim || car.tag)}</span></div>
+        <h2><a href="car.html?id=${encodeURIComponent(car.id)}">${escapeHTML(car.make)} ${escapeHTML(car.model)}</a></h2>
+        <div class="car-specs">${specifications.length ? specifications.map((specification) => `<span>${escapeHTML(specification)}</span>`).join("") : "<span>Specifikacije u pripremi</span>"}</div>
         <div class="car-divider"></div>
         <div class="car-bottom"><span class="car-price">${car.price != null ? formatPrice(car.price) : "Cijena na upit"}</span>
           <a class="view-car" href="car.html?id=${encodeURIComponent(car.id)}">Detalji <span aria-hidden="true">↗</span></a>
@@ -213,6 +224,7 @@ function renderInventory() {
     savedToggle.setAttribute("aria-pressed", String(showingSaved));
   }
 
+  refreshInventory = render;
   filters.addEventListener("input", render);
   filters.addEventListener("change", render);
   filters.addEventListener("reset", () => {
@@ -262,23 +274,23 @@ function renderListing() {
     ["Karoserija", car.body]
   ].filter(([, value]) => value);
   const descriptionContent = Array.isArray(car.description)
-    ? `<ul>${car.description.map((item) => `<li>${item}</li>`).join("")}</ul>`
-    : `<p>${car.description}</p>`;
+    ? `<ul>${car.description.map((item) => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`
+    : `<p>${escapeHTML(car.description)}</p>`;
   let selectedPhoto = 0;
 
   container.innerHTML = `<article class="listing-detail">
     <div class="listing-heading">
-      <div><p class="eyebrow eyebrow-dark"><span></span> ${car.tag}</p><h1>${car.make} <em>${car.model}</em></h1></div>
+      <div><p class="eyebrow eyebrow-dark"><span></span> ${escapeHTML(car.tag)}</p><h1>${escapeHTML(car.make)} <em>${escapeHTML(car.model)}</em></h1></div>
       <p class="listing-price">${car.price != null ? formatPrice(car.price) : "Cijena na upit"}</p>
     </div>
-    <section class="detail-gallery" aria-label="Galerija fotografija: ${car.make} ${car.model}">
-      <div class="gallery-stage" id="gallery-stage" style="--card-background:linear-gradient(135deg,${car.color},#252620);--car-color:${car.color}"></div>
+    <section class="detail-gallery" aria-label="Galerija fotografija: ${escapeHTML(car.make)} ${escapeHTML(car.model)}">
+      <div class="gallery-stage" id="gallery-stage" style="--card-background:linear-gradient(135deg,${safeColor(car.color)},#252620);--car-color:${safeColor(car.color)}"></div>
       <div class="gallery-controls" id="gallery-controls"></div>
     </section>
     <section class="specification-section" aria-labelledby="specifications-title">
       <p class="eyebrow eyebrow-dark"><span></span> Detalji</p>
       <h2 id="specifications-title">Specifikacije</h2>
-      <dl class="specification-grid">${specs.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>
+      <dl class="specification-grid">${specs.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("")}</dl>
     </section>
     <section class="description-section" aria-labelledby="description-title">
       <p class="eyebrow eyebrow-dark"><span></span> Više o automobilu</p>
@@ -298,10 +310,10 @@ function renderListing() {
     }
 
     const imagePath = car.images[selectedPhoto];
-    stage.innerHTML = `<img src="${imagePath}" alt="Fotografija ${selectedPhoto + 1} od ${car.images.length}: ${car.make} ${car.model}">`;
+    stage.innerHTML = `<img src="${escapeHTML(imagePath)}" alt="Fotografija ${selectedPhoto + 1} od ${car.images.length}: ${escapeHTML(car.make)} ${escapeHTML(car.model)}">`;
     controls.hidden = car.images.length < 2;
     controls.innerHTML = `<button type="button" class="gallery-arrow" data-step="-1" aria-label="Prethodna fotografija" ${selectedPhoto === 0 ? "disabled" : ""}>←</button>
-      <div class="gallery-thumbnails">${car.images.map((path, index) => `<button type="button" class="gallery-thumb${index === selectedPhoto ? " is-active" : ""}" data-photo="${index}" aria-label="Prikaži fotografiju ${index + 1}" aria-pressed="${index === selectedPhoto}"><img src="${path}" alt="" loading="lazy"></button>`).join("")}</div>
+      <div class="gallery-thumbnails">${car.images.map((path, index) => `<button type="button" class="gallery-thumb${index === selectedPhoto ? " is-active" : ""}" data-photo="${index}" aria-label="Prikaži fotografiju ${index + 1}" aria-pressed="${index === selectedPhoto}"><img src="${escapeHTML(path)}" alt="" loading="lazy"></button>`).join("")}</div>
       <span class="gallery-position">${selectedPhoto + 1} / ${car.images.length}</span>
       <button type="button" class="gallery-arrow" data-step="1" aria-label="Sljedeća fotografija" ${selectedPhoto === car.images.length - 1 ? "disabled" : ""}>→</button>`;
   }
@@ -321,3 +333,170 @@ document.querySelectorAll("[data-year]").forEach((element) => {
 });
 renderInventory();
 renderListing();
+
+async function loadRemoteCars() {
+  try {
+    const response = await fetch("/api/cars", { cache: "no-store" });
+    if (!response.ok) throw new Error(`Oglasi nijesu učitani (${response.status}).`);
+    const payload = await response.json();
+    if (!Array.isArray(payload.cars)) throw new Error("Server je vratio neispravan spisak oglasa.");
+    const existingIds = new Set(cars.map((car) => car.id));
+    const remoteCars = payload.cars.filter((car) => car && typeof car.id === "string" && !existingIds.has(car.id));
+    cars = [...cars, ...remoteCars];
+    refreshInventory();
+    renderListing();
+  } catch (error) {
+    console.warn("Dodatni oglasi nijesu učitani.", error);
+  }
+}
+
+loadRemoteCars();
+
+const adminDialog = document.querySelector("#admin-dialog");
+const adminOpenButton = document.querySelector("#admin-open");
+const adminLoginPanel = document.querySelector("#admin-login-panel");
+const adminPanel = document.querySelector("#admin-panel");
+const adminLoginStatus = document.querySelector("#admin-login-status");
+const adminStatus = document.querySelector("#admin-status");
+
+async function adminRequest(url, options) {
+  const response = await fetch(url, {
+    cache: "no-store",
+    ...options,
+    headers: {
+      ...(options && options.headers),
+      ...(options && options.body ? { "Content-Type": "application/json" } : {})
+    }
+  });
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error("Server je vratio neispravan odgovor.");
+  }
+  if (!response.ok) throw new Error(payload.error || "Zahtjev nije uspio.");
+  return payload;
+}
+
+function showAdminPanel(authenticated) {
+  adminLoginPanel.hidden = authenticated;
+  adminPanel.hidden = !authenticated;
+  adminLoginStatus.textContent = "";
+  if (!authenticated) document.querySelector("#admin-password").value = "";
+}
+
+function setAdminStatus(message, success) {
+  adminStatus.textContent = message;
+  adminStatus.classList.toggle("is-success", Boolean(success));
+}
+
+async function checkAdminSession() {
+  try {
+    const session = await adminRequest("/api/admin", { method: "GET" });
+    showAdminPanel(session.authenticated);
+  } catch (error) {
+    showAdminPanel(false);
+    if (error.message !== "Prijavite se kao administrator.") {
+      adminLoginStatus.textContent = error.message;
+    }
+  }
+}
+
+if (adminDialog && adminOpenButton) {
+  adminOpenButton.addEventListener("click", async () => {
+    if (typeof adminDialog.showModal === "function") adminDialog.showModal();
+    else adminDialog.setAttribute("open", "");
+    await checkAdminSession();
+  });
+  document.querySelector("#admin-close").addEventListener("click", () => adminDialog.close());
+  adminDialog.addEventListener("click", (event) => {
+    if (event.target === adminDialog) adminDialog.close();
+  });
+
+  document.querySelector("#admin-login-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    adminLoginStatus.textContent = "Provjeravam prijavu…";
+    const formData = new FormData(event.currentTarget);
+    try {
+      await adminRequest("/api/admin", {
+        method: "POST",
+        body: JSON.stringify({
+          email: formData.get("email") || document.querySelector("#admin-email").value,
+          password: document.querySelector("#admin-password").value
+        })
+      });
+      showAdminPanel(true);
+      setAdminStatus("", false);
+    } catch (error) {
+      adminLoginStatus.textContent = error.message;
+    }
+  });
+
+  document.querySelector("#admin-logout").addEventListener("click", async () => {
+    try {
+      await adminRequest("/api/admin", { method: "DELETE" });
+      showAdminPanel(false);
+      setAdminStatus("", false);
+    } catch (error) {
+      setAdminStatus(error.message, false);
+    }
+  });
+
+  async function imageToBase64(file) {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Fotografija se ne može obraditi u ovom pregledaču.");
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+    return dataUrl.slice(dataUrl.indexOf(",") + 1);
+  }
+
+  document.querySelector("#listing-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const submitButton = document.querySelector("#listing-submit");
+    const formData = new FormData(form);
+    const values = Object.fromEntries(formData.entries());
+    const files = Array.from(form.querySelector('[name="images"]').files || []);
+    if (files.length > 8) {
+      setAdminStatus("Možete dodati najviše 8 fotografija.", false);
+      return;
+    }
+
+    submitButton.disabled = true;
+    setAdminStatus("Pripremam oglas…", false);
+    try {
+      const imageUrls = [];
+      for (let index = 0; index < files.length; index += 1) {
+        setAdminStatus(`Obrađujem fotografiju ${index + 1} od ${files.length}…`, false);
+        const base64 = await imageToBase64(files[index]);
+        const uploaded = await adminRequest("/api/upload", {
+          method: "POST",
+          body: JSON.stringify({ base64 })
+        });
+        imageUrls.push(uploaded.url);
+      }
+
+      setAdminStatus("Čuvam oglas…", false);
+      delete values.images;
+      const result = await adminRequest("/api/cars", {
+        method: "POST",
+        body: JSON.stringify({ ...values, images: imageUrls })
+      });
+      cars.unshift(result.car);
+      refreshInventory();
+      renderListing();
+      form.reset();
+      setAdminStatus("Oglas je uspješno sačuvan i prikazan na sajtu.", true);
+    } catch (error) {
+      setAdminStatus(error.message, false);
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
