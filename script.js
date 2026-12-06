@@ -571,14 +571,6 @@ if (adminDialog && adminOpenButton) {
     });
   }
 
-  document.querySelectorAll("[data-language]").forEach((button) => {
-    button.addEventListener("click", () => applyLanguage(button.dataset.language));
-  });
-  document.addEventListener("nova-language-change", () => {
-    if (typeof refreshInventory === "function") refreshInventory();
-  });
-  applyLanguage(localStorage.getItem("nova-motors-language") || "sr");
-
   imagePicker.addEventListener("click", () => imageInput.click());
   imageInput.addEventListener("change", renderImageSelection);
 
@@ -642,3 +634,11 @@ if (adminDialog && adminOpenButton) {
     }
   });
 }
+
+document.querySelectorAll("[data-language]").forEach((button) => {
+  button.addEventListener("click", () => applyLanguage(button.dataset.language));
+});
+document.addEventListener("nova-language-change", () => {
+  if (typeof refreshInventory === "function") refreshInventory();
+});
+applyLanguage(localStorage.getItem("nova-motors-language") || "sr");
