@@ -132,7 +132,7 @@ function renderInventory() {
   function getVisibleCars() {
     const query = search.value.trim().toLowerCase();
     const selectedBody = bodyStyle.value;
-    const budget = Number(maxPrice.value);
+    const budget = Number(maxPrice ? maxPrice.value : "");
     const matchingCars = cars.filter((car) => {
       const searchable = `${car.make} ${car.model} ${car.trim} ${car.body}`.toLowerCase();
       return searchable.includes(query)
