@@ -523,6 +523,8 @@ if (adminDialog && adminOpenButton) {
     });
   }
 
+  if (adminDialog) checkAdminSession();
+
   imagePicker.addEventListener("click", () => imageInput.click());
   imageInput.addEventListener("change", renderImageSelection);
 
