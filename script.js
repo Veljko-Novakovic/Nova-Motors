@@ -1,3 +1,5 @@
+let adminAuthenticated = false;
+let editingExistingImages = [];
 let cars = [
   {
     id: "audi-a8-l",
@@ -157,6 +159,9 @@ function renderInventory() {
       car.fuel,
       car.power
     ].filter(Boolean);
+    const adminActions = adminAuthenticated
+      ? `<div class="admin-card-actions"><button type="button" data-edit-car="${escapeHTML(car.id)}">Izmjeni</button><button type="button" data-delete-car="${escapeHTML(car.id)}">Obriši</button></div>`
+      : "";
     return `<article class="car-card">
       <a class="car-visual" href="car.html?id=${encodeURIComponent(car.id)}" style="--card-background:linear-gradient(135deg,${safeColor(car.color)},#252620);--car-color:${safeColor(car.color)}" aria-label="Pogledaj detalje: ${escapeHTML(car.make)} ${escapeHTML(car.model)}">
         ${image}<span class="car-tag">${escapeHTML(car.tag)}</span>${photoCount}
@@ -172,6 +177,7 @@ function renderInventory() {
         <div class="car-bottom"><span class="car-price">${car.price != null ? formatPrice(car.price) : "Cijena na upit"}</span>
           <a class="view-car" href="car.html?id=${encodeURIComponent(car.id)}">Detalji <span aria-hidden="true">↗</span></a>
         </div>
+        ${adminActions}
       </div>
     </article>`;
   }
@@ -206,6 +212,16 @@ function renderInventory() {
     render();
   });
   carGrid.addEventListener("click", (event) => {
+    const editButton = event.target.closest("[data-edit-car]");
+    if (editButton) {
+      openListingEditor(editButton.dataset.editCar);
+      return;
+    }
+    const deleteButton = event.target.closest("[data-delete-car]");
+    if (deleteButton) {
+      deleteListing(deleteButton.dataset.deleteCar);
+      return;
+    }
     const button = event.target.closest("[data-favorite]");
     if (!button) return;
     const id = button.dataset.favorite;
@@ -351,15 +367,62 @@ async function adminRequest(url, options) {
 }
 
 function showAdminPanel(authenticated) {
+  adminAuthenticated = authenticated;
   adminLoginPanel.hidden = authenticated;
   adminPanel.hidden = !authenticated;
   adminLoginStatus.textContent = "";
   if (!authenticated) document.querySelector("#admin-password").value = "";
+  if (typeof refreshInventory === "function") refreshInventory();
 }
 
 function setAdminStatus(message, success) {
   adminStatus.textContent = message;
   adminStatus.classList.toggle("is-success", Boolean(success));
+}
+
+function openListingEditor(id) {
+  const car = cars.find((item) => item.id === id);
+  if (!car) return;
+
+  const form = document.querySelector("#listing-form");
+  document.querySelector("#listing-edit-id").value = id;
+  document.querySelector("#admin-title").textContent = "Izmjeni oglas";
+  form.elements.make.value = car.make || "";
+  form.elements.model.value = car.model || "";
+  form.elements.year.value = car.year ?? "";
+  form.elements.price.value = car.price ?? "";
+  form.elements.mileage.value = car.mileage ?? "";
+  form.elements.body.value = car.body || "Ostalo";
+  form.elements.fuel.value = car.fuel || "";
+  form.elements.engine.value = car.engine || "";
+  form.elements.power.value = car.power || "";
+  form.elements.gearbox.value = car.gearbox || "";
+  form.elements.drive.value = car.drive || "";
+  form.elements.package.value = car.package || "";
+  form.elements.tag.value = car.tag || car.model || "";
+  form.elements.color.value = /^#[\da-f]{6}$/i.test(car.color || "") ? car.color : "#56544e";
+  form.elements.description.value = Array.isArray(car.description) ? car.description.join("\n") : car.description || "";
+  editingExistingImages = Array.isArray(car.images) ? [...car.images] : [];
+  document.querySelector("#listing-images").value = "";
+  document.querySelector("#listing-submit").textContent = "Sačuvaj izmjene";
+  if (typeof adminDialog.showModal === "function") adminDialog.showModal();
+  else adminDialog.setAttribute("open", "");
+  setAdminStatus("", false);
+}
+
+async function deleteListing(id) {
+  if (!window.confirm("Da li želite trajno obrisati ovaj oglas?")) return;
+  try {
+    await adminRequest("/api/cars", {
+      method: "DELETE",
+      body: JSON.stringify({ id })
+    });
+    cars = cars.filter((car) => car.id !== id);
+    refreshInventory();
+    renderListing();
+  } catch (error) {
+    setAdminStatus(error.message, false);
+  }
 }
 
 async function checkAdminSession() {
@@ -469,6 +532,7 @@ if (adminDialog && adminOpenButton) {
     const submitButton = document.querySelector("#listing-submit");
     const formData = new FormData(form);
     const values = Object.fromEntries(formData.entries());
+    const editId = document.querySelector("#listing-edit-id").value;
     const files = Array.from(form.querySelector('[name="images"]').files || []);
     if (files.length > MAX_LISTING_IMAGES) {
       setAdminStatus(`Možete dodati najviše ${MAX_LISTING_IMAGES} fotografija.`, false);
@@ -489,18 +553,32 @@ if (adminDialog && adminOpenButton) {
         imageUrls.push(uploaded.url);
       }
 
-      setAdminStatus("Čuvam oglas…", false);
+      setAdminStatus(editId ? "Čuvam izmjene…" : "Čuvam oglas…", false);
       delete values.images;
+      delete values.editId;
+      const listing = {
+        ...values,
+        id: editId || undefined,
+        images: files.length ? imageUrls : (editId ? editingExistingImages : [])
+      };
       const result = await adminRequest("/api/cars", {
-        method: "POST",
-        body: JSON.stringify({ ...values, images: imageUrls })
+        method: editId ? "PUT" : "POST",
+        body: JSON.stringify(listing)
       });
-      cars.unshift(result.car);
+      if (editId) {
+        cars = cars.map((car) => car.id === editId ? result.car : car);
+      } else {
+        cars.unshift(result.car);
+      }
       refreshInventory();
       renderListing();
       form.reset();
+      document.querySelector("#listing-edit-id").value = "";
+      document.querySelector("#admin-title").textContent = "Dodaj oglas";
+      submitButton.textContent = "Sačuvaj oglas";
+      editingExistingImages = [];
       renderImageSelection();
-      setAdminStatus("Oglas je uspješno sačuvan i prikazan na sajtu.", true);
+      setAdminStatus(editId ? "Oglas je uspješno izmijenjen." : "Oglas je uspješno sačuvan i prikazan na sajtu.", true);
     } catch (error) {
       setAdminStatus(error.message, false);
     } finally {

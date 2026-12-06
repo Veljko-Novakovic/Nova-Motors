@@ -168,6 +168,9 @@ h1 em, h2 em { color: var(--gold-light); font-weight: 500; }
 .admin-session p { margin: 0; }
 .admin-form .button { justify-self: start; cursor: pointer; }
 .admin-form .button:disabled { opacity: .6; cursor: wait; }
+.admin-card-actions { display: flex; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--inventory-line, #eceae4); }
+.admin-card-actions button { min-height: 34px; padding: 0 12px; border: 1px solid #a99a7c; background: transparent; color: inherit; font-size: 9px; font-weight: 600; cursor: pointer; }
+.admin-card-actions button:last-child { border-color: #9b5d51; color: #b8685a; }
 .dialog-visual { height: 275px; position: relative; overflow: hidden; background: linear-gradient(135deg,#292a25,#555247); }
 .dialog-visual img { width: 100%; height: 100%; object-fit: cover; }
 .dialog-visual .car-art { padding: 26px 54px 7px; }
