@@ -1,5 +1,51 @@
 let adminAuthenticated = false;
 let editingExistingImages = [];
+const languageTranslations = {
+  sr: {
+    findCar: "Pronađi automobil", contact: "Kontakt", home: "Početna",
+    inventory: "Ponuda automobila", eyebrow: "Pažljiviji izbor automobila",
+    heroTitle: "Pronađi auto<br>koji te <em>pokreće.</em>",
+    heroText: "Izuzetni automobili, pažljivo odabrani i spremni za tvoju sljedeću vožnju.",
+    viewOffer: "Pogledaj ponudu", inventoryIntro: "Svaki automobil ima svoju priču.<br class=\"desktop-break\"> Pronađi onaj pravi za sebe.",
+    saved: "Sačuvano", inOffer: "U ponudi:", oneCar: "1 automobil", carsCount: "automobila",
+    carDetails: "Detalji", noCars: "Nema pronađenih automobila", removeFilters: "Ukloni filtere",
+    inventoryEyebrow: "Ponuda sa karakterom", inventoryTitle: "Naša <em>ponuda</em>",
+    contactEyebrow: "Tvoja sljedeća priča počinje ovdje",
+    contactTitle: "Razgovarajmo o <em>automobilima.</em>",
+    contactText: "Pronašli ste pravi automobil? Javite nam se direktno."
+  },
+  en: {
+    findCar: "Find a car", contact: "Contact", home: "Home",
+    inventory: "Inventory", eyebrow: "A more thoughtful choice of cars",
+    heroTitle: "Find the car<br>that <em>moves you.</em>",
+    heroText: "Exceptional cars, carefully selected and ready for your next drive.",
+    viewOffer: "View inventory", inventoryIntro: "Every car has a story.<br class=\"desktop-break\"> Find the right one for you.",
+    saved: "Saved", inOffer: "Available:", oneCar: "1 car", carsCount: "cars",
+    carDetails: "Details", noCars: "No cars found", removeFilters: "Remove filters",
+    inventoryEyebrow: "An offer with character", inventoryTitle: "Our <em>inventory</em>",
+    contactEyebrow: "Your next story starts here",
+    contactTitle: "Let’s talk <em>cars.</em>",
+    contactText: "Found the right car? Get in touch with us directly."
+  }
+};
+
+function applyLanguage(language) {
+  const selected = languageTranslations[language] ? language : "sr";
+  document.documentElement.lang = selected === "en" ? "en" : "sr";
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    if (languageTranslations[selected][key]) element.innerHTML = languageTranslations[selected][key];
+  });
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    button.classList.toggle("is-active", button.dataset.language === selected);
+  });
+  localStorage.setItem("nova-motors-language", selected);
+  document.dispatchEvent(new CustomEvent("nova-language-change", { detail: { language: selected } }));
+}
+
+function currentLanguage() {
+  return document.documentElement.lang === "en" ? "en" : "sr";
+}
 let cars = [
   {
     id: "audi-a8-l",
@@ -150,6 +196,7 @@ function renderInventory() {
   }
 
   function renderCar(car) {
+    const translation = languageTranslations[currentLanguage()];
     const image = car.images[0]
       ? `<img src="${escapeHTML(car.images[0])}" alt="${escapeHTML(car.make)} ${escapeHTML(car.model)}">`
       : carIllustration(car);
@@ -175,7 +222,7 @@ function renderInventory() {
         <div class="car-specs">${specifications.length ? specifications.map((specification) => `<span>${escapeHTML(specification)}</span>`).join("") : "<span>Specifikacije u pripremi</span>"}</div>
         <div class="car-divider"></div>
         <div class="car-bottom"><span class="car-price">${car.price != null ? formatPrice(car.price) : "Cijena na upit"}</span>
-          <a class="view-car" href="car.html?id=${encodeURIComponent(car.id)}">Detalji <span aria-hidden="true">↗</span></a>
+          <a class="view-car" href="car.html?id=${encodeURIComponent(car.id)}">${translation.carDetails} <span aria-hidden="true">↗</span></a>
         </div>
         ${adminActions}
       </div>
@@ -185,12 +232,13 @@ function renderInventory() {
   function render() {
     const visibleCars = getVisibleCars();
     carGrid.innerHTML = visibleCars.map(renderCar).join("");
+    const translation = languageTranslations[currentLanguage()];
     const vehicleCount = visibleCars.length === 1
-      ? "1 automobil"
-      : `${new Intl.NumberFormat("sr-Latn-ME").format(visibleCars.length)} automobila`;
+      ? translation.oneCar
+      : `${new Intl.NumberFormat(currentLanguage() === "en" ? "en" : "sr-Latn-ME").format(visibleCars.length)} ${translation.carsCount}`;
     resultsCount.innerHTML = showingSaved
-      ? `Sačuvano: <strong>${vehicleCount}</strong>`
-      : `U ponudi: <strong>${vehicleCount}</strong>`;
+      ? `${translation.saved}: <strong>${vehicleCount}</strong>`
+      : `${translation.inOffer} <strong>${vehicleCount}</strong>`;
     emptyState.hidden = visibleCars.length !== 0;
     carGrid.hidden = visibleCars.length === 0;
     savedCount.textContent = String(savedCars.size);
@@ -524,6 +572,14 @@ if (adminDialog && adminOpenButton) {
   }
 
   if (adminDialog) checkAdminSession();
+
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    button.addEventListener("click", () => applyLanguage(button.dataset.language));
+  });
+  document.addEventListener("nova-language-change", () => {
+    if (typeof refreshInventory === "function") refreshInventory();
+  });
+  applyLanguage(localStorage.getItem("nova-motors-language") || "sr");
 
   imagePicker.addEventListener("click", () => imageInput.click());
   imageInput.addEventListener("change", renderImageSelection);

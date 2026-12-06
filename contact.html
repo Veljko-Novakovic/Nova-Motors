@@ -7,7 +7,7 @@
     <meta name="description" content="Kontaktirajte Nova Motors za više informacija.">
     <title>Kontakt — Nova Motors</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <script src="script.js?v=language-202612061400" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -16,16 +16,21 @@
         <span>NOVA <span class="brand-light">MOTORS</span></span>
       </a>
       <nav class="main-nav" aria-label="Glavna navigacija">
-        <a href="index.html">Početna</a>
-        <a href="inventory.html">Ponuda automobila</a>
-        <a href="contact.html" aria-current="page">Kontakt</a>
+        <a href="index.html" data-i18n="home">Početna</a>
+        <a href="inventory.html" data-i18n="inventory">Ponuda automobila</a>
+        <a href="contact.html" aria-current="page" data-i18n="contact">Kontakt</a>
       </nav>
+      <div class="language-switch" aria-label="Izbor jezika">
+        <button type="button" data-language="sr">SR</button>
+        <span>/</span>
+        <button type="button" data-language="en">EN</button>
+      </div>
     </header>
     <main class="contact-page">
       <section class="contact-hero">
-        <p class="eyebrow"><span></span> Tvoja sljedeća priča počinje ovdje</p>
-        <h1>Razgovarajmo o <em>automobilima.</em></h1>
-        <p>Pronašli ste pravi automobil? Javite nam se direktno.</p>
+        <p class="eyebrow"><span></span> <span data-i18n="contactEyebrow">Tvoja sljedeća priča počinje ovdje</span></p>
+        <h1 data-i18n="contactTitle">Razgovarajmo o <em>automobilima.</em></h1>
+        <p data-i18n="contactText">Pronašli ste pravi automobil? Javite nam se direktno.</p>
       </section>
       <section class="contact-details section-wrap" aria-label="Kontakt podaci">
         <article class="contact-card">

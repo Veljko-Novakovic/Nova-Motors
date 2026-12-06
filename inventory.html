@@ -7,7 +7,7 @@
     <meta name="description" content="Pregledajte i filtrirajte ponudu Nova Motors-a.">
     <title>Ponuda automobila — Nova Motors</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js?v=202612061352" defer></script>
+    <script src="script.js?v=language-202612061400" defer></script>
   </head>
   <body class="inventory-body">
     <header class="site-header">
@@ -16,22 +16,27 @@
         <span>NOVA <span class="brand-light">MOTORS</span></span>
       </a>
       <nav class="main-nav" aria-label="Glavna navigacija">
-        <a href="index.html">Početna</a>
-        <a href="inventory.html" aria-current="page">Ponuda automobila</a>
-        <a href="contact.html">Kontakt</a>
+        <a href="index.html" data-i18n="home">Početna</a>
+        <a href="inventory.html" aria-current="page" data-i18n="inventory">Ponuda automobila</a>
+        <a href="contact.html" data-i18n="contact">Kontakt</a>
       </nav>
+      <div class="language-switch" aria-label="Izbor jezika">
+        <button type="button" data-language="sr">SR</button>
+        <span>/</span>
+        <button type="button" data-language="en">EN</button>
+      </div>
       <button class="saved-nav" id="saved-toggle" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
-        <span>Sačuvano</span><span class="saved-count" id="saved-count">0</span>
+        <span data-i18n="saved">Sačuvano</span><span class="saved-count" id="saved-count">0</span>
       </button>
     </header>
     <main class="inventory-page section-wrap" id="inventory">
       <div class="section-heading">
         <div>
-          <p class="eyebrow eyebrow-dark"><span></span> Ponuda sa karakterom</p>
-          <h1 class="page-title">Naša <em>ponuda</em></h1>
+          <p class="eyebrow eyebrow-dark"><span></span> <span data-i18n="inventoryEyebrow">Ponuda sa karakterom</span></p>
+          <h1 class="page-title" data-i18n="inventoryTitle">Naša <em>ponuda</em></h1>
         </div>
-        <p class="section-intro">Svaki automobil ima svoju priču.<br class="desktop-break"> Pronađi onaj pravi za sebe.</p>
+        <p class="section-intro" data-i18n="inventoryIntro">Svaki automobil ima svoju priču.<br class="desktop-break"> Pronađi onaj pravi za sebe.</p>
       </div>
       <form class="filters" id="filters">
         <label class="search-field">

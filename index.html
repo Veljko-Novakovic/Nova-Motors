@@ -7,6 +7,7 @@
     <meta name="description" content="Nova Motors — pronađite automobil za sebe.">
     <title>Nova Motors — Pronađite automobil za sebe</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js?v=language-202612061400" defer></script>
   </head>
   <body class="home-page">
     <header class="site-header">
@@ -15,9 +16,14 @@
         <span>NOVA <span class="brand-light">MOTORS</span></span>
       </a>
       <nav class="main-nav" aria-label="Glavna navigacija">
-        <a href="inventory.html">Pronađi automobil</a>
-        <a href="contact.html">Kontakt</a>
+        <a href="inventory.html" data-i18n="findCar">Pronađi automobil</a>
+        <a href="contact.html" data-i18n="contact">Kontakt</a>
       </nav>
+      <div class="language-switch" aria-label="Izbor jezika">
+        <button type="button" data-language="sr">SR</button>
+        <span>/</span>
+        <button type="button" data-language="en">EN</button>
+      </div>
     </header>
     <main>
       <section class="hero home-hero" aria-labelledby="hero-title">
@@ -25,10 +31,10 @@
         <div class="hero-shade"></div>
         <div class="showroom-sign" aria-label="Nova Motors">Nova Motors</div>
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> Pažljiviji izbor automobila</p>
-          <h1 id="hero-title">Pronađi auto<br>koji te <em>pokreće.</em></h1>
-          <p class="hero-text">Izuzetni automobili, pažljivo odabrani i spremni za tvoju sljedeću vožnju.</p>
-          <a class="button button-gold" href="inventory.html">Pogledaj ponudu <span aria-hidden="true">↗</span></a>
+          <p class="eyebrow"><span></span> <span data-i18n="eyebrow">Pažljiviji izbor automobila</span></p>
+          <h1 id="hero-title" data-i18n="heroTitle">Pronađi auto<br>koji te <em>pokreće.</em></h1>
+          <p class="hero-text" data-i18n="heroText">Izuzetni automobili, pažljivo odabrani i spremni za tvoju sljedeću vožnju.</p>
+          <a class="button button-gold" href="inventory.html"><span data-i18n="viewOffer">Pogledaj ponudu</span> <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-note"><span class="hero-note-line"></span><span>NOVA PONUDA <b>01 / 01</b></span></div>
         <div class="hero-caption">IZDVOJENO IZ PONUDE <span>•</span> POSEBAN PRIMJERAK</div>

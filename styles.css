@@ -27,6 +27,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .main-nav { display: flex; align-items: center; gap: 37px; color: #cfcec8; font-size: 12px; }
 .main-nav a, .saved-nav { transition: color .2s ease; }
 .main-nav a:hover, .saved-nav:hover { color: var(--gold-light); }
+.language-switch { display: flex; align-items: center; gap: 5px; margin-left: 18px; color: #77766f; font-size: 9px; letter-spacing: .08em; }
+.language-switch button { min-width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: #aaa9a1; font-size: 9px; cursor: pointer; }
+.language-switch button.is-active { color: var(--gold-light); border-bottom: 1px solid var(--gold); }
 .saved-nav { border: 0; background: none; color: #e1dfd8; display: flex; gap: 8px; align-items: center; font-size: 12px; cursor: pointer; }
 .saved-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .saved-nav.is-active { color: var(--gold-light); }
