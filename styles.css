@@ -42,6 +42,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .hero-copy { position: absolute; left: 12%; top: 50%; transform: translateY(-53%); max-width: 540px; }
 html[lang="en"] .hero-copy { transform: translateY(-58%); }
 .eyebrow { color: var(--gold-light); font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+.hero-copy .eyebrow { width: max-content; max-width: 540px; transform: translateY(-16px); white-space: nowrap; }
 .eyebrow > span { width: 24px; height: 1px; background: var(--gold); display: inline-block; }
 h1, h2, h3, p { margin-top: 0; }
 .hero h1 { margin: 23px 0 17px; font: 500 clamp(54px, 6vw, 78px)/1.07 var(--serif); letter-spacing: -.045em; }
@@ -209,6 +210,7 @@ h1 em, h2 em { color: var(--gold-light); font-weight: 500; }
   .hero-shade { background: linear-gradient(90deg,rgba(12,12,11,.91),rgba(12,12,11,.45) 80%), linear-gradient(0deg,rgba(12,12,11,.43),transparent 35%); }
   .hero-copy { top: 51%; left: 7%; right: 6%; }
   html[lang="en"] .hero-copy { top: 47%; }
+  html[lang="en"] .hero-copy .eyebrow { transform: translateY(-22px); }
   .hero h1 { font-size: clamp(52px, 15vw, 73px); }
   .hero-text { max-width: 300px; font-size: 12px; }
   .hero-note { left: 6%; bottom: 25px; font-size: 7px; }
