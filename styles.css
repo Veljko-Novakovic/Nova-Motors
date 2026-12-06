@@ -40,6 +40,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,12,11,.95) 0%, rgba(12,12,11,.76) 34%, rgba(12,12,11,.14) 76%), linear-gradient(0deg, rgba(12,12,11,.5), transparent 24%); }
 .showroom-sign { position: absolute; z-index: 1; top: 9%; left: 50%; transform: translateX(-50%); padding: 13px 30px 16px; border: 3px solid #d3b272; outline: 1px solid rgba(240,228,204,.75); outline-offset: 6px; background: rgba(18,18,16,.92); box-shadow: 0 8px 24px rgba(0,0,0,.55); color: #f0e4cc; font: italic 500 clamp(38px,5vw,68px)/1 var(--serif); letter-spacing: -.04em; text-align: center; text-shadow: 0 3px 18px rgba(0,0,0,.55); white-space: nowrap; }
 .hero-copy { position: absolute; left: 12%; top: 50%; transform: translateY(-53%); max-width: 540px; }
+html[lang="en"] .hero-copy { transform: translateY(-58%); }
 .eyebrow { color: var(--gold-light); font-size: 9px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
 .eyebrow > span { width: 24px; height: 1px; background: var(--gold); display: inline-block; }
 h1, h2, h3, p { margin-top: 0; }
@@ -207,6 +208,7 @@ h1 em, h2 em { color: var(--gold-light); font-weight: 500; }
   .showroom-sign { top: 4%; padding: 8px 16px 10px; outline-offset: 3px; font-size: clamp(32px,10vw,46px); }
   .hero-shade { background: linear-gradient(90deg,rgba(12,12,11,.91),rgba(12,12,11,.45) 80%), linear-gradient(0deg,rgba(12,12,11,.43),transparent 35%); }
   .hero-copy { top: 51%; left: 7%; right: 6%; }
+  html[lang="en"] .hero-copy { top: 47%; }
   .hero h1 { font-size: clamp(52px, 15vw, 73px); }
   .hero-text { max-width: 300px; font-size: 12px; }
   .hero-note { left: 6%; bottom: 25px; font-size: 7px; }
