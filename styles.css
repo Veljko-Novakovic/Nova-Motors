@@ -198,9 +198,9 @@ h1 em, h2 em { color: var(--gold-light); font-weight: 500; }
   .saved-nav { font-size: 10px; }
   .hero { height: 620px; min-height: 0; }
   .hero-image { background-position: 59% center; }
-  .showroom-sign { top: 7%; font-size: clamp(38px,12vw,58px); }
+  .showroom-sign { top: 4%; padding: 8px 16px 10px; outline-offset: 3px; font-size: clamp(32px,10vw,46px); }
   .hero-shade { background: linear-gradient(90deg,rgba(12,12,11,.91),rgba(12,12,11,.45) 80%), linear-gradient(0deg,rgba(12,12,11,.43),transparent 35%); }
-  .hero-copy { top: 45%; left: 7%; right: 6%; }
+  .hero-copy { top: 51%; left: 7%; right: 6%; }
   .hero h1 { font-size: clamp(52px, 15vw, 73px); }
   .hero-text { max-width: 300px; font-size: 12px; }
   .hero-note { left: 6%; bottom: 25px; font-size: 7px; }
