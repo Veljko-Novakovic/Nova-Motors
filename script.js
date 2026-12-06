@@ -571,8 +571,6 @@ if (adminDialog && adminOpenButton) {
     });
   }
 
-  if (adminDialog) checkAdminSession();
-
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.addEventListener("click", () => applyLanguage(button.dataset.language));
   });
