@@ -100,37 +100,6 @@ export default async function handler(request, response) {
     return;
   }
 
-  if (request.method === "DELETE") {
-    if (!requireSameOrigin(request, response) || !requireAdmin(request, response)) return;
-
-    try {
-      const id = text(request.body && request.body.id, 100);
-      if (!id) {
-        sendJson(response, 400, { error: "Označen je neispravan oglas." });
-        return;
-      }
-
-      const listings = await readListings();
-      const remaining = listings.filter((listing) => listing && listing.id !== id);
-      if (remaining.length === listings.length) {
-        sendJson(response, 404, { error: "Oglas nije pronađen." });
-        return;
-      }
-
-      await put(DATA_PATH, JSON.stringify(remaining), {
-        access: "public",
-        allowOverwrite: true,
-        contentType: "application/json",
-        cacheControlMaxAge: 60
-      });
-      sendJson(response, 200, { deletedId: id });
-    } catch (error) {
-      console.error("Brisanje oglasa nije uspjelo.", error);
-      sendJson(response, 503, { error: "Oglas nije obrisan. Pokušajte ponovo." });
-    }
-    return;
-  }
-
   if (request.method !== "POST") {
     response.setHeader("Allow", "GET, POST");
     sendJson(response, 405, { error: "Metod nije podržan." });
